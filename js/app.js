@@ -12,6 +12,7 @@ const pages = [
     number: index + 1,
   })),
   { type: "closing" },
+  { type: "farewell" },
 ];
 const closingIndex = pages.findIndex((page) => page.type === "closing");
 let current = 0;
@@ -65,7 +66,7 @@ function revealLabel(card) {
 }
 function next() {
   const card = pages[current];
-  if (current === closingIndex) return;
+  if (card.type === "farewell") return;
   if (revealLabel(card)) {
     revealedPages.add(current);
     render();
@@ -89,7 +90,7 @@ function guide() {
   help.innerHTML =
     btn("Volver", "help.close()") +
     btn("Reiniciar", "if(confirm('¿Empezar de cero?')){help.close();reset()}") +
-    "<h2>Guía para presentar</h2>Abrí la valija y pulsá Empezar. La clase avanza en equipo, de una actividad a la siguiente. <p>Leé la pregunta y la opción A. Preguntá «¿Quién cree que es la A?» y esperá a que levanten la mano. Pediles que la bajen y repetí con la B y la C.</p><p>Después de las tres opciones, pulsá <b>Revelar respuesta</b> y comenten la explicación. No importa quién acertó. ¡Todos aprendemos!</p><p>Si queda poco tiempo, pulsá <b>Ir al final</b>. Desde la despedida, <b>Volver a la actividad</b> te lleva a la placa que dejaste.</p><p><b>→ o espacio</b> revelar o avanzar · <b>←</b> ocultar la respuesta o volver a la placa anterior · <b>F</b> pantalla completa · <b>G</b> guía.</p>" +
+    "<h2>Guía para presentar</h2>Abrí la valija y pulsá Empezar. La clase avanza en equipo, de una actividad a la siguiente. <p>Leé la pregunta y la opción A. Preguntá «¿Quién cree que es la A?» y esperá a que levanten la mano. Pediles que la bajen y repetí con la B y la C.</p><p>Después de las tres opciones, pulsá <b>Revelar respuesta</b> y comenten la explicación. No importa quién acertó. ¡Todos aprendemos!</p><p>Si queda poco tiempo, pulsá <b>Ir al final</b>. Pulsá <b>Cerrar la valija</b> cuando quieras mostrar la despedida. Desde ambas pantallas, <b>Volver a la actividad</b> te lleva a la placa que dejaste.</p><p><b>→ o espacio</b> revelar o avanzar · <b>←</b> ocultar la respuesta o volver a la placa anterior · <b>F</b> pantalla completa · <b>G</b> guía.</p>" +
     '<p>Mostrá el paquete de yerba antes de enseñar el mate y la camiseta para dar la señal de gol.</p><hr><small style="font-size:15px">Referencias · INE Uruguay, Censo 2023 · MGAP, Censo Agropecuario 2024 · FIFA, Uruguay en las Copas Mundiales · UNESCO, El candombe y su espacio sociocultural y El tango. Mapa de Natural Earth. Ilustraciones creadas para el taller.</small>';
   help.showModal();
 }
@@ -107,8 +108,15 @@ function render() {
   const a = pages[current];
   const revealed = revealedPages.has(current);
   const mode = a.type === "activity" ? "quiz" : a.type;
+  const showChampiones = a.i === "championes" && !revealed;
   let html = "";
   if (mode === "closing")
+    html = `<div class="closing-message">
+      <h1>¡Es hora de cerrar la valija!</h1>
+      <p>¡Qué viaje tan divertido!<br>Ya conocemos un poquito más de Uruguay.</p>
+    </div>
+    ${btn("Cerrar la valija", "next()", "go")}`;
+  else if (mode === "farewell")
     html =
       '<img class="farewell" src="images/despedida.webp" alt="¡Gracias, gurises! ¡Hasta la próxima! Los personajes se despiden en la rambla de Montevideo.">';
   else if (mode === "start")
@@ -139,7 +147,7 @@ function render() {
         "<p>" +
         a.e +
         "</p></div>";
-    } else if (a.i === "championes" && !revealed) {
+    } else if (showChampiones) {
       // La pregunta y las tres opciones ya están dibujadas en el fondo.
       html += `<div role="img" aria-label="${a.t} ${a.a.join(", ")}"></div>
           <small class="paper hand-hint">¡Mano arriba!</small>`;
@@ -194,7 +202,7 @@ function render() {
   }
   stage.innerHTML =
     '<div id="page" class="' +
-    mode +
+    (showChampiones ? "quiz championes" : mode) +
     '">' +
     html +
     '</div><div class="tools">' +

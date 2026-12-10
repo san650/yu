@@ -27,16 +27,34 @@ main {
   background-size: 100% 100%;
   animation: show 0.34s ease-out;
 }
-.farewell {
+.closing {
+  background-image: url(../images/cierre.webp);
+  display: grid;
+  place-items: center;
+  grid-template-rows: 32% 54% 14%;
+}
+.closing-message {
+  text-align: center;
+  font-size: 2.2cqw;
+}
+.closing-message h1 {
+  font-size: 4.5cqw;
+  margin-bottom: 0.8cqw;
+  color: #094875;
+}
+.closing .go {
+  grid-row: 3;
+}
+.farewell img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.closing + .tools {
+.farewell + .tools {
   bottom: 0.6%;
 }
-.closing + .tools button {
+.farewell + .tools button {
   padding: 0.35cqw 0.85cqw;
 }
 .start {
@@ -47,6 +65,9 @@ main {
 }
 .quiz {
   background-image: url(../images/preguntas.png);
+}
+.quiz.championes {
+  background-image: url(../images/championes.webp);
 }
 .tango {
   width: 13cqw;
