@@ -30,6 +30,7 @@ const btn = (label, action, c = "", style = "", aria = "") =>
   ">" +
   label +
   "</button>";
+const optionLetter = (k) => `<b class="option-letter">${"ABC"[k]}</b>`;
 const pos = (x, y, w, h) =>
   "left:" + x + "%;top:" + y + "%;width:" + w + "%;height:" + h + "%;";
 // Límites verticales de las ilustraciones en la hoja de 1254 × 1254 px.
@@ -95,7 +96,7 @@ function guide() {
   help.showModal();
 }
 const map =
-  '<img class="mapa" src="images/mapa.svg" alt="Planisferio con Valencia (España) y Montevideo (Uruguay) unidas por una línea que cruza el océano Atlántico.">';
+  '<img class="mapa" src="images/mapa.svg?v=757795d3223f" alt="Planisferio con Valencia (España) y Montevideo (Uruguay) unidas por una línea que cruza el océano Atlántico.">';
 function feature(i) {
   if (typeof i === "number") return art(i);
   if (i === "translate")
@@ -118,7 +119,7 @@ function render() {
     ${btn("Cerrar la valija", "next()", "go")}`;
   else if (mode === "farewell")
     html =
-      '<img class="farewell" src="images/despedida.webp" alt="¡Gracias, gurises! ¡Hasta la próxima! Los personajes se despiden en la rambla de Montevideo.">';
+      '<img class="farewell" src="images/despedida.webp?v=7e4854a011c0" alt="¡Gracias, gurises! ¡Hasta la próxima! Los personajes se despiden en la rambla de Montevideo.">';
   else if (mode === "start")
     html =
       btn("", "next()", "abs hot", pos(24, 43, 52, 40), "Abrir la valija") +
@@ -150,6 +151,7 @@ function render() {
     } else if (showChampiones) {
       // La pregunta y las tres opciones ya están dibujadas en el fondo.
       html += `<div role="img" aria-label="${a.t} ${a.a.join(", ")}"></div>
+          <div class="option-letters" aria-hidden="true">${a.a.map((_, k) => optionLetter(k)).join("")}</div>
           <small class="paper hand-hint">¡Mano arriba!</small>`;
     } else {
       html +=
@@ -157,21 +159,20 @@ function render() {
         a.title +
         '</div><div class="board paper">';
       if (a.i === "bandera" && revealed) {
-        html += `<img class="bandera" src="images/bandera-uruguay.svg" alt="${a.e}">`;
+        html += `<img class="bandera" src="images/bandera-uruguay.svg?v=3f92b72411aa" alt="${a.e}">`;
       } else if (a.a) {
         html += "<h1>" + a.t + "</h1>";
         if (a.i === "tango" && !revealed)
           html +=
-            '<img class="tango" src="images/tango.webp" alt="Una pareja bailando abrazada">';
-        if (typeof a.i === "number" && !revealed)
-          html += art(a.i, 13);
+            '<img class="tango" src="images/tango.webp?v=12ccdc3c1cf7" alt="Una pareja bailando abrazada">';
+        if (typeof a.i === "number" && !revealed) html += art(a.i, 13);
         html +=
           '<div class="cards">' +
           a.a
             .map((option, k) => {
               const correct = revealed && k === a.k;
               return `<div class="paper opt${correct ? " hit" : ""}">
-              <b>${"ABC"[k]}</b>${option}${correct ? " ✓" : ""}
+              ${optionLetter(k)}${option}${correct ? " ✓" : ""}
             </div>`;
             })
             .join("") +
@@ -224,3 +225,28 @@ document.addEventListener("keydown", (e) => {
   else if (k === "g") guide();
 });
 render();
+
+// El juego usa una sola página. Anticipar las imágenes en orden de aparición
+// sin esperar a que se descarguen para habilitar la navegación.
+const nextImages = [
+  "images/valija.png?v=ab6bed0615a7",
+  "images/preguntas.png?v=b5bbaa710c51",
+  "images/mapa.svg?v=757795d3223f",
+  "images/bandera-uruguay.svg?v=3f92b72411aa",
+  "images/ilustraciones.png?v=471d27c19031",
+  "images/championes.webp?v=f6005e30cc17",
+  "images/tango.webp?v=12ccdc3c1cf7",
+  "images/cierre.webp?v=cf389dc78e08",
+  "images/despedida.webp?v=7e4854a011c0",
+];
+window.addEventListener(
+  "load",
+  () => {
+    for (const src of nextImages) {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = src;
+    }
+  },
+  { once: true },
+);

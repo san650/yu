@@ -28,7 +28,7 @@ main {
   animation: show 0.34s ease-out;
 }
 .closing {
-  background-image: url(../images/cierre.webp);
+  background-image: url(../images/cierre.webp?v=cf389dc78e08);
   display: grid;
   place-items: center;
   grid-template-rows: 32% 54% 14%;
@@ -58,16 +58,16 @@ main {
   padding: 0.35cqw 0.85cqw;
 }
 .start {
-  background-image: url(../images/portada.png);
+  background-image: url(../images/portada.png?v=aff1929f1421);
 }
 .suitcase {
-  background-image: url(../images/valija.png);
+  background-image: url(../images/valija.png?v=ab6bed0615a7);
 }
 .quiz {
-  background-image: url(../images/preguntas.png);
+  background-image: url(../images/preguntas.png?v=b5bbaa710c51);
 }
 .quiz.championes {
-  background-image: url(../images/championes.webp);
+  background-image: url(../images/championes.webp?v=f6005e30cc17);
 }
 .tango {
   width: 13cqw;
@@ -76,7 +76,7 @@ main {
   mix-blend-mode: multiply;
 }
 .art {
-  background-image: url(../images/ilustraciones.png);
+  background-image: url(../images/ilustraciones.png?v=471d27c19031);
   background-size: 300% auto;
   background-repeat: no-repeat;
   flex: none;
@@ -203,20 +203,31 @@ p {
   bottom: 5%;
   padding: 0.6cqw 1cqw;
 }
-.opt b {
-  display: block;
+.option-letter {
+  display: inline-grid;
+  place-items: center;
   color: white;
-  background: #b34a31;
+  background: #164b78;
   width: 3.1cqw;
-  line-height: 3.1cqw;
-  margin: 0 auto 0.65cqw;
+  aspect-ratio: 1;
+  line-height: 1;
   border-radius: 50%;
+  margin: 0 auto 0.65cqw;
 }
-.opt:nth-child(2) b {
-  background: #136661;
+/* Cubrir las letras pintadas en el fondo de la placa de championes. */
+.championes .option-letters {
+  position: absolute;
+  top: 43%;
+  left: 17.975%;
+  width: 46.05%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
 }
-.opt:nth-child(3) b {
-  background: #a4660c;
+.championes .option-letter {
+  width: 6.55cqw;
+  margin: 0;
+  font-size: 4.1cqw;
 }
 .hit {
   background: #cceac5;
