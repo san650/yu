@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 810 540" width="810" height="540">
+  <title>Bandera de Uruguay</title>
+  <!-- Proporciones del art. 6, https://pmb.parlamento.gub.uy/pmb/opac_css/doc_num_data.php?explnum_id=582 -->
+  <rect width="810" height="540" fill="white"/>
+  <path fill="#0038a8" d="M300 60H810V120H300Z M300 180H810V240H300Z M0 300H810V360H0Z M0 420H810V480H0Z"/>
+  <g transform="translate(150 150)" stroke="#171207" fill="#fcd116" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="rays">
+      <path d="M-10 -38L0 -110L10 -38Z"/>
+      <path fill="#171207" stroke="none" d="M0 -110L7 -38H0Z"/>
+      <g transform="rotate(22.5)">
+        <path d="M-10 -38C-19 -62 7 -67 -2 -86Q-8 -99 0 -110C-3 -94 13 -92 11 -75C10 -62 -1 -58 10 -38Z"/>
+        <path fill="#171207" stroke="none" d="M0 -110C-5 -92 11 -91 8 -76C6 -64 -6 -57 7 -38H0C-12 -62 6 -61 5 -79C5 -91 -7 -94 0 -110Z"/>
+      </g>
+    </g>
+    <use xlink:href="#rays" transform="rotate(45)"/>
+    <use xlink:href="#rays" transform="rotate(90)"/>
+    <use xlink:href="#rays" transform="rotate(135)"/>
+    <use xlink:href="#rays" transform="rotate(180)"/>
+    <use xlink:href="#rays" transform="rotate(225)"/>
+    <use xlink:href="#rays" transform="rotate(270)"/>
+    <use xlink:href="#rays" transform="rotate(315)"/>
+    <circle r="44" stroke-width="2.2"/>
+    <g fill="#171207" stroke="none">
+      <g id="eye">
+        <path d="M3 -12Q13 -26 33 -13Q16 -20 7 -11L4 -2Z"/>
+        <path d="M7 -6Q16 -17 29 -6Q18 -11 7 -6M7 -5Q17 2 28 -5Q18 6 7 -5"/>
+        <circle cx="17" cy="-6" r="3.9"/>
+        <path d="M8 -2Q17 5 26 -2Q17 8 8 -2"/>
+      </g>
+      <use xlink:href="#eye" transform="scale(-1 1)"/>
+      <path d="M-14 20Q-11 20 -5 17Q-2 16 0 18Q2 16 5 17Q11 20 14 20Q0 23 -14 20M-10 22Q0 26 10 22Q0 30 -10 22M-6 30Q0 27 6 30Q0 29 -6 30"/>
+    </g>
+    <path fill="none" d="M-4 -9Q-3 -1 -7 6Q-12 12 -5 10Q0 15 5 10Q12 12 7 6Q3 -1 4 -9"/>
+  </g>
+</svg>

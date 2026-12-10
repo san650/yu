@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #152d36;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  color: #113951;
+  font:
+    bold 2vw "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+main {
+  width: min(100vw, 177.78dvh);
+  aspect-ratio: 16/9;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #faebd0;
+}
+#page {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  animation: show 0.34s ease-out;
+}
+.farewell {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.closing + .tools {
+  bottom: 0.6%;
+}
+.closing + .tools button {
+  padding: 0.35cqw 0.85cqw;
+}
+.start {
+  background-image: url(../images/portada.png);
+}
+.suitcase {
+  background-image: url(../images/valija.png);
+}
+.quiz {
+  background-image: url(../images/preguntas.png);
+}
+.tango {
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 12%;
+  mix-blend-mode: multiply;
+}
+.art {
+  background-image: url(../images/ilustraciones.png);
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+  flex: none;
+  border-radius: 8%;
+  mix-blend-mode: multiply;
+}
+button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+button:hover,
+button:focus-visible {
+  transform: translateY(-0.2cqw);
+  outline: 0.24cqw solid #fcb43a;
+  outline-offset: 0.1cqw;
+}
+button:active {
+  transform: scale(0.97);
+}
+.paper,
+button {
+  background: #fff4db;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 0.23cqw 0.15cqw #4b29183b,
+    inset 0 0 0 0.16cqw #e3b57d;
+}
+button {
+  padding: 0.75cqw 1.4cqw;
+  font-size: 1.65cqw;
+}
+.abs {
+  position: absolute;
+}
+.hot {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.hot:hover {
+  background: #ffc54b26;
+}
+.go {
+  background: #126362;
+  color: #fff9de;
+  box-shadow:
+    0 0.32cqw #074343,
+    inset 0 0 0 0.2cqw #fff1be;
+  font-size: 2cqw;
+  padding: 1cqw 2cqw;
+}
+.start .go {
+  animation: pulse 3s infinite;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+}
+.board {
+  position: absolute;
+  inset: 19.2% 28.6% 16.8% 9.2%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+  padding: 1.4cqw 2cqw;
+  background: radial-gradient(ellipse, #fff9e9, #fff1d2);
+  font-size: 2cqw;
+}
+.title {
+  position: absolute;
+  top: 3%;
+  left: 28%;
+  width: 41%;
+  height: 13%;
+  display: grid;
+  place-items: center;
+  font: bold 2.45cqw Georgia;
+  color: #ad422b;
+  transform: rotate(-1deg);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font: bold 3.05cqw/1.12 Georgia;
+  color: #103853;
+}
+p {
+  line-height: 1.27;
+  text-wrap: balance;
+}
+.cards {
+  display: flex;
+  gap: 0.85cqw;
+  width: 100%;
+  justify-content: center;
+}
+.opt {
+  padding: 1cqw 0.5cqw;
+  flex: 1;
+  min-height: 8.4cqw;
+  font-size: 1.9cqw;
+  background: #fffaf0;
+}
+.cards .opt {
+  display: grid;
+  align-content: center;
+}
+.hand-hint {
+  position: absolute;
+  left: 7%;
+  bottom: 5%;
+  padding: 0.6cqw 1cqw;
+}
+.opt b {
+  display: block;
+  color: white;
+  background: #b34a31;
+  width: 3.1cqw;
+  line-height: 3.1cqw;
+  margin: 0 auto 0.65cqw;
+  border-radius: 50%;
+}
+.opt:nth-child(2) b {
+  background: #136661;
+}
+.opt:nth-child(3) b {
+  background: #a4660c;
+}
+.hit {
+  background: #cceac5;
+  box-shadow: inset 0 0 0 0.32cqw #27724b;
+}
+.info {
+  font-size: 1.85cqw;
+  color: #145850;
+}
+/* El rótulo cubre el marcador y el altavoz impresos en ambos fondos. */
+.page-label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-size: 2cqw;
+  left: 72%;
+  top: 11.6%;
+  width: 27%;
+  height: 15.4%;
+}
+.suitcase .page-label {
+  left: 69.5%;
+  top: 18%;
+  width: 24%;
+  height: 15%;
+}
+.tools {
+  position: absolute;
+  right: 1%;
+  bottom: 1.4%;
+  display: flex;
+  gap: 0.4cqw;
+}
+.tools button {
+  font-size: 1.5cqw;
+  padding: 0.55cqw 1cqw;
+}
+.pop {
+  animation: show 0.35s;
+}
+dialog {
+  width: min(760px, 94vw);
+  max-height: 88dvh;
+  border: 0;
+  border-radius: 20px;
+  background: #fff4db;
+  color: #12394c;
+  font: 18px/1.5 Arial;
+}
+dialog::backdrop {
+  background: #092432aa;
+}
+dialog button {
+  font: bold 17px Arial;
+  padding: 12px;
+  margin: 4px;
+}
+small {
+  font-size: 1.45cqw;
+  color: #86422a;
+}
+.bandera {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.map-title {
+  text-align: center;
+  font-size: 2.25cqw;
+  line-height: 1.15;
+}
+.map-board {
+  inset: 18% 28.6% 16% 4%;
+  padding: 0.6cqw;
+  gap: 0.4cqw;
+  font-size: 1.65cqw;
+}
+.mapa {
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 1cqw;
+}
+@keyframes show {
+  from {
+    opacity: 0.2;
+    transform: scale(0.98);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
